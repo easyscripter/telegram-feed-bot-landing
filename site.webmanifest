@@ -1,0 +1,16 @@
+{
+  "name": "FeedFusion Bot",
+  "short_name": "FeedFusion",
+  "description": "Единая лента Telegram-каналов в одном боте.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#050816",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeedFusion Bot - единая лента Telegram-каналов в одном боте</title>
+    <meta
+      name="description"
+      content="FeedFusion Bot агрегирует каналы пользователей в единую ленту прямо в Telegram."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="keywords"
+      content="Telegram бот, Telegram channels feed, единая лента Telegram, агрегатор каналов Telegram, FeedFusion Bot, Telegram каналы в одном месте, Telegram feed bot, подписки на Telegram каналы"
+    />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#050816" />
+    <meta name="application-name" content="FeedFusion Bot" />
+    <meta name="apple-mobile-web-app-title" content="FeedFusion Bot" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta
+      property="og:title"
+      content="FeedFusion Bot - единая лента Telegram-каналов в одном боте"
+    />
+    <meta
+      property="og:description"
+      content="Объединяйте Telegram-каналы в одну ленту и читайте новые посты в одном потоке прямо в Telegram."
+    />
+    <meta property="og:image" content="./logo.png" />
+    <meta property="og:image:alt" content="Логотип FeedFusion Bot" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="FeedFusion Bot - единая лента Telegram-каналов в одном боте"
+    />
+    <meta
+      name="twitter:description"
+      content="FeedFusion Bot собирает Telegram-каналы пользователей в единую ленту и отправляет новые посты в один поток."
+    />
+    <meta name="twitter:image" content="./logo.png" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="apple-touch-icon" href="./logo.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FeedFusion Bot",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Telegram",
+        "description": "Telegram-бот, который собирает каналы пользователей в единую ленту и доставляет новые посты в один поток.",
+        "image": "./logo.png",
+        "url": "https://t.me/FeedFusion_Bot",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какие каналы можно подключать?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Сейчас поддерживаются публичные Telegram-каналы с @username. Приватные каналы бот не может отслеживать."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как добавить канал быстрее всего?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Можно отправить @username, ссылку t.me или переслать любой пост из нужного канала."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что приходит в ленту?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В ленту приходят текстовые посты, фото, видео, анимации, аудио, документы и другие вложения, а также ссылка на оригинальный пост."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Есть ли лимит?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Сейчас на одного пользователя предусмотрено до 70 подписок на каналы."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a class="brand" href="#hero" aria-label="FeedFusion home">
+          <span class="brand-mark">
+            <img src="./logo.png" alt="FeedFusion logo" />
+          </span>
+          <span class="brand-copy">
+            <strong>FeedFusion</strong>
+          </span>
+        </a>
+
+        <nav class="topnav">
+          <a href="#features" data-nav-link>Возможности</a>
+          <a href="#flow" data-nav-link>Как это работает</a>
+          <a href="#faq" data-nav-link>FAQ</a>
+          <a
+            class="button button-small button-primary mobile-menu-cta"
+            href="https://t.me/FeedFusion_Bot"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Открыть бота
+          </a>
+        </nav>
+
+        <a
+          class="button button-small button-primary header-cta"
+          href="https://t.me/FeedFusion_Bot"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Открыть бота
+        </a>
+      </header>
+
+      <main>
+        <section class="hero" id="hero">
+          <div class="hero-copy reveal is-visible">
+            <h1>FeedFusion Bot</h1>
+
+            <p class="hero-text">
+              Агрегирует каналы пользователей в единую ленту прямо в Telegram.
+              Добавляйте нужные каналы, а бот автоматически присылает новые посты в
+              один поток с текстом, медиа и ссылкой на оригинал.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="button button-primary"
+                href="https://t.me/FeedFusion_Bot"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть в Telegram
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <article class="stat-item">
+                <strong class="stat-value" data-stat="users" data-fallback="0">0</strong>
+                <span class="stat-label">Пользователей</span>
+              </article>
+
+              <article class="stat-item">
+                <strong class="stat-value" data-stat="channels" data-fallback="0">0</strong>
+                <span class="stat-label">Каналов</span>
+              </article>
+
+              <article class="stat-item">
+                <strong class="stat-value" data-stat="subscriptions" data-fallback="0">0</strong>
+                <span class="stat-label">Подписок</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="features" id="features">
+          <div class="section-heading reveal">
+            <h2>Возможности</h2>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                <h3>Одна лента вместо десятков каналов</h3>
+              </div>
+              <p>
+                Все новые посты из выбранных источников приходят в один диалог с
+                ботом. Не нужно переключаться между каналами вручную.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-at"></i></span>
+                <h3>Подписка несколькими способами</h3>
+              </div>
+              <p>
+                Канал можно добавить по `@username`, через ссылку `t.me/...` или
+                просто переслать любой пост из публичного канала.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+                <h3>Автоматическая доставка</h3>
+              </div>
+              <p>
+                Бот сам отслеживает обновления и отправляет новые посты в ваш чат
+                без ручной проверки каждого канала.
+              </p>
+            </article>
+
+            <article class="feature-card feature-card-wide reveal">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-photo-film"></i></span>
+                <h3>Текст, медиа и оригинальный источник</h3>
+              </div>
+              <p>
+                FeedFusion доставляет текстовые посты, фото, видео, анимации,
+                документы и другие вложения, сохраняя форматирование и ссылку на
+                оригинальный пост.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="flow" id="flow">
+          <div class="flow-heading reveal">
+            <h2>Как это работает</h2>
+          </div>
+
+          <div class="timeline timeline-ready" data-timeline>
+            <div class="timeline-track">
+              <span class="timeline-base"></span>
+              <span class="timeline-progress" data-timeline-progress></span>
+            </div>
+            <div class="timeline-grid">
+              <article class="timeline-item" data-timeline-step>
+                <span class="timeline-step">1</span>
+                <h3>Запускаете бота</h3>
+                <p>
+                  Открываете FeedFusion в Telegram и переходите в интерфейс управления
+                  подписками.
+                </p>
+              </article>
+
+              <article class="timeline-item" data-timeline-step>
+                <span class="timeline-step">2</span>
+                <h3>Добавляете каналы</h3>
+                <p>
+                  Отправляете `@username`, ссылку на канал или пересланный пост. Бот
+                  определяет источник и создаёт подписку.
+                </p>
+              </article>
+
+              <article class="timeline-item" data-timeline-step>
+                <span class="timeline-step">3</span>
+                <h3>Бот агрегирует обновления</h3>
+                <p>
+                  FeedFusion отслеживает новые публикации, собирает медиа и
+                  подготавливает их к доставке.
+                </p>
+              </article>
+
+              <article class="timeline-item" data-timeline-step>
+                <span class="timeline-step">4</span>
+                <h3>Читаете всё в одной ленте</h3>
+                <p>
+                  Новые посты приходят автоматически в один поток прямо в Telegram, уже
+                  с форматированием и ссылкой на оригинал.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <div class="section-heading reveal">
+            <h2>FAQ</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item reveal">
+              <summary>Какие каналы можно подключать?</summary>
+              <p>
+                Сейчас поддерживаются публичные Telegram-каналы с `@username`.
+                Приватные каналы бот не может отслеживать.
+              </p>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>Как добавить канал быстрее всего?</summary>
+              <p>
+                Можно отправить `@username`, ссылку `t.me/...` или просто переслать
+                любой пост из нужного канала.
+              </p>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>Что приходит в ленту?</summary>
+              <p>
+                В ленту приходят текстовые посты, фото, видео, анимации, аудио,
+                документы и другие вложения, плюс ссылка на оригинальный пост.
+              </p>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>Есть ли лимит?</summary>
+              <p>
+                Сейчас на одного пользователя предусмотрено до 70 подписок на каналы.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section class="cta reveal">
+          <div class="cta-copy">
+            <h2>Готовы упростить Telegram?</h2>
+            <div class="cta-actions">
+              <a
+                class="button button-primary"
+                href="https://t.me/FeedFusion_Bot"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Перейти в FeedFusion
+              </a>
+            </div>
+            <p>
+              Присоединяйтесь к тем, кто уже навел порядок в своих каналах.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
