@@ -1,3 +1,3 @@
 window.FEEDFUSION_CONFIG = {
-  statsEndpoint: "",
+  statsEndpoint: "https://feed-fusion.duckdns.org/public/stats",
 };
